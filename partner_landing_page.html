@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Program — Sam The Concrete Man</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d113f;
+      --navy-dark: #080c2d;
+      --navy-mid: #151a55;
+      --red: #c52a30;
+      --red-dark: #a52228;
+      --white: #ffffff;
+      --light-gray: #e1e1e1;
+      --gray: #737373;
+      --off-white: #f8f7f5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(8, 12, 45, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-logo img { height: 52px; width: auto; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      padding: 10px 22px !important;
+      border-radius: 2px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--red-dark) !important; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://samtheconcreteman.com/wp-content/uploads/2025/12/Concrete-Patio-Banner-1.webp');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.04);
+      animation: heroZoom 14s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.00); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(8, 12, 45, 0.92) 0%,
+        rgba(8, 12, 45, 0.78) 45%,
+        rgba(8, 12, 45, 0.35) 100%
+      );
+    }
+    .hero-accent-bar { display: none; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px;
+      max-width: 100%;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+    .hero h1 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(44px, 5.5vw, 76px);
+      font-weight: 800;
+      line-height: 1.04;
+      color: var(--white);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s ease forwards;
+    }
+    .hero h1 em { font-style: normal; color: var(--red); }
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.8);
+      max-width: 680px;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s ease forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s ease forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      padding: 16px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block;
+      color: var(--white);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      padding: 16px 28px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 2px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s ease forwards;
+    }
+    .scroll-line { width: 40px; height: 1px; background: rgba(255,255,255,0.4); }
+    .scroll-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PROOF STRIP */
+    .proof-strip { background: var(--navy); }
+    .proof-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid rgba(255,255,255,0.08);
+    }
+    .proof-item {
+      padding: 40px 48px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .proof-item:hover { border-bottom-color: var(--red); }
+    .proof-num {
+      font-family: 'Rubik', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .proof-num span { color: var(--red); }
+    .proof-label {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* INTRO */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .intro-photo { position: relative; overflow: hidden; }
+    .intro-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .intro-photo:hover img { transform: scale(1.03); }
+    .intro-photo-tag {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+    }
+    .intro-text {
+      background: var(--off-white);
+      padding: 80px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .divider { width: 48px; height: 4px; background: var(--red); margin-bottom: 20px; }
+    .intro-text h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(30px, 3vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .intro-text p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 16px;
+    }
+    .partner-badges {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .partner-badge {
+      background: var(--white);
+      border: 1.5px solid var(--light-gray);
+      padding: 10px 20px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .partner-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* GALLERY STRIP */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+      height: 380px;
+    }
+    .gallery-cell { position: relative; overflow: hidden; }
+    .gallery-cell img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-cell:hover img { transform: scale(1.06); }
+    .gallery-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,12,45,0.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .gallery-cell:hover .gallery-cell-overlay { opacity: 1; }
+    .gallery-cell-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* INDUSTRIES */
+    .industries { background: var(--white); padding: 100px 80px; }
+    .industries-header { text-align: center; max-width: 640px; margin: 0 auto 60px; }
+    .industries-header h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    .industries-header p { font-size: 17px; line-height: 1.65; color: var(--gray); }
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+      border: 1.5px solid var(--light-gray);
+      border-radius: 3px;
+      overflow: hidden;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px 8px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: var(--white);
+      color: var(--gray);
+      transition: background 0.2s, color 0.2s;
+      border-right: 1px solid var(--light-gray);
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active { background: var(--navy); color: var(--white); }
+    .tab-btn:not(.active):hover { background: var(--off-white); color: var(--navy); }
+    .tab-panel {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      animation: fadeIn 0.4s ease;
+    }
+    .tab-panel.active { display: grid; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel-text h3 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .tab-panel-text p { font-size: 16px; line-height: 1.7; color: #444; margin-bottom: 24px; }
+    .tab-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .tab-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #333;
+    }
+    .tab-features li::before {
+      content: '';
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+      margin-top: 2px;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .tab-visual-box {
+      background: var(--navy);
+      padding: 40px;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tab-visual-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--red);
+    }
+    .tab-visual-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 24px;
+    }
+    .tab-visual-stat {
+      font-family: 'Rubik', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .tab-visual-stat em { font-style: normal; color: var(--red); }
+    .tab-visual-desc { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.65); }
+    .tab-quote {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* HOW IT WORKS */
+    .how {
+      background: var(--navy);
+      padding: 100px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .how::before {
+      content: 'PARTNER';
+      position: absolute;
+      top: -20px; right: -20px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 160px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .how-header { text-align: center; max-width: 580px; margin: 0 auto 70px; }
+    .how-header h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .how-header p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.55); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+    .step { padding: 0 32px; text-align: center; }
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      border: 2px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      position: relative;
+      z-index: 1;
+      font-family: 'Rubik', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--red);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .step:hover .step-num { background: var(--red); border-color: var(--red); color: var(--white); }
+    .step h4 { font-family: 'Rubik', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+    .step p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.5); }
+
+    /* MARKUP CALLOUT */
+    .markup-section { display: grid; grid-template-columns: 1fr 1fr; }
+    .markup-photo { position: relative; overflow: hidden; min-height: 500px; }
+    .markup-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .markup-content { background: var(--red); padding: 80px 72px; display: flex; flex-direction: column; justify-content: center; }
+    .markup-content .section-eyebrow { color: rgba(255,255,255,0.65); }
+    .markup-content h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(30px, 3vw, 44px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .markup-content p { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 16px; }
+    .markup-example {
+      background: rgba(0,0,0,0.18);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-top: 24px;
+    }
+    .markup-example-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+    }
+    .markup-rows { display: flex; flex-direction: column; gap: 10px; }
+    .markup-row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: rgba(255,255,255,0.8); }
+    .markup-row span:last-child { font-weight: 700; color: var(--white); }
+    .markup-row.highlight {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .markup-row.highlight span:last-child { font-size: 22px; font-weight: 800; }
+
+    /* NATIONAL MAP */
+    .national { background: var(--off-white); padding: 100px 80px; text-align: center; }
+    .national h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .national > p { font-size: 17px; line-height: 1.65; color: var(--gray); max-width: 580px; margin: 0 auto 56px; }
+    .coverage-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--navy);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(13,17,63,0.14);
+      flex-wrap: wrap;
+    }
+    .coverage-stat {
+      padding: 56px 60px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .coverage-num {
+      font-family: 'Rubik', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .coverage-num span { color: var(--red); }
+    .coverage-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      max-width: 160px;
+      line-height: 1.4;
+    }
+    .coverage-divider {
+      width: 1px;
+      height: 120px;
+      background: rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+    .coverage-message {
+      padding: 48px 56px;
+      flex: 1;
+      min-width: 260px;
+    }
+    .coverage-message p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+    }
+    .national-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 480px;
+      margin: 56px auto 0;
+      border: 1.5px solid var(--light-gray);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .nat-stat { padding: 32px; border-right: 1.5px solid var(--light-gray); text-align: center; }
+    .nat-stat:last-child { border-right: none; }
+    .nat-stat-num { font-family: 'Rubik', sans-serif; font-size: 36px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .nat-stat-num span { color: var(--red); }
+    .nat-stat-label { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray); }
+
+    /* CTA */
+    .cta-section {
+      background: var(--navy-dark);
+      padding: 100px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197,42,48,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .cta-left h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .cta-left p { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.6); margin-bottom: 36px; }
+    .cta-contact-block { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .cta-contact-item { display: flex; align-items: center; gap: 12px; font-size: 15px; color: rgba(255,255,255,0.75); }
+    .cta-contact-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+    .cta-contact-item a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .cta-contact-item a:hover { color: var(--white); }
+    .calendly-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 18px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 28px;
+      border: none;
+      cursor: pointer;
+    }
+    .calendly-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* FORM */
+    .interest-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 44px;
+    }
+    .form-title { font-family: 'Rubik', sans-serif; font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--red); }
+    .form-group select option { background: var(--navy); color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      width: 100%;
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      padding: 16px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: var(--light-gray); transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 14px; }
+    .success-msg { display: none; text-align: center; padding: 40px 20px; }
+    .success-msg h3 { font-family: 'Rubik', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .success-msg p { font-size: 15px; color: rgba(255,255,255,0.6); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 48px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo img { height: 30px; }
+    .footer-links { display: flex; align-items: center; gap: 32px; }
+    .footer-links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.8); }
+    .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.25); font-style: italic; }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="https://samtheconcreteman.com" target="_blank" rel="noopener">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2025/11/Sam-The-Concrete-Man-Logo-white-version.webp" alt="Sam The Concrete Man" />
+    </a>
+    <div class="nav-links">
+      <a href="https://samtheconcreteman.com" target="_blank" rel="noopener">Our Work</a>
+      <a href="#industries">Industries</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#contact" class="nav-cta">Become a Partner</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-accent-bar"></div>
+    <div class="hero-content">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2026/02/samco_logo_vector.svg"
+           alt="Sam The Concrete Man"
+           style="height: 80px; width: auto; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.1s ease forwards; background: #ffffff; padding: 12px 24px; border-radius: 4px;" />
+      <div class="hero-eyebrow">Partner Program</div>
+      <h1>The concrete partner<br/>your business has<br/>been <em>waiting for.</em></h1>
+      <p class="hero-sub">When customers ask for concrete, you either have an answer or you lose the sale. We're the answer — licensed, insured, and operating in 40+ states nationwide. Whether you're trying to close more sales or just need a concrete vendor you can actually count on, we're built for both.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Apply to Partner</a>
+        <a href="#how-it-works" class="btn-ghost">See How It Works</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- PROOF STRIP -->
+  <section class="proof-strip">
+    <div class="proof-inner">
+      <div class="proof-item">
+        <div class="proof-num">40<span>+</span></div>
+        <div class="proof-label">States &amp; Growing</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">37<span>+</span></div>
+        <div class="proof-label">Years in Business</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">$0</div>
+        <div class="proof-label">Cost to Partner</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">500<span>K+</span></div>
+        <div class="proof-label">Jobs Completed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="intro-photo">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2026/02/Location_home_welcome.webp" alt="Sam The Concrete Man team and work" loading="lazy" />
+      <div class="intro-photo-tag">Est. 1989 · Denver, CO</div>
+    </div>
+    <div class="intro-text reveal">
+      <div class="section-eyebrow">Why Partner With Us</div>
+      <div class="divider"></div>
+      <h2>Your products and services rely on a concrete foundation. Now let Sam The Concrete Man be the foundation you can rely on.</h2>
+      <p>If your company sells structures, buildings, or outdoor products that need a concrete foundation, you've felt this before — the customer is ready to buy, but the concrete isn't there yet. And if you manage properties, facilities, or HOAs, you know how hard it is to find a concrete company that's reliable, consistent, and actually shows up. We solve both problems.</p>
+      <p>Our partners set their own price above our rate, keep the margin, and let us handle the concrete — licensing, crews, scheduling, warranty. Companies like Backyard Products, Heartland Sheds, and Carport Central have already built this into their sales process nationwide.</p>
+      <div class="partner-badges">
+        <div class="partner-badge">Backyard Products</div>
+        <div class="partner-badge">Heartland Sheds</div>
+        <div class="partner-badge">Carport Central</div>
+        <div class="partner-badge">Your Company</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <div class="gallery-strip">
+    <div class="gallery-cell">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2026/01/Residential_Driveways_Whychoose.webp" alt="Concrete driveway project" loading="lazy" />
+      <div class="gallery-cell-overlay"><span class="gallery-cell-label">Driveways</span></div>
+    </div>
+    <div class="gallery-cell">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2026/01/Residential_Patio_Secondary.webp" alt="Concrete patio project" loading="lazy" />
+      <div class="gallery-cell-overlay"><span class="gallery-cell-label">Patios</span></div>
+    </div>
+    <div class="gallery-cell">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2025/12/Pool-Decks-sample-image.webp" alt="Concrete pool deck" loading="lazy" />
+      <div class="gallery-cell-overlay"><span class="gallery-cell-label">Pool Decks</span></div>
+    </div>
+    <div class="gallery-cell">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2025/11/The-Woodlands-Barn-Contractor-Pad-image.webp" alt="Contractor pad project" loading="lazy" />
+      <div class="gallery-cell-overlay"><span class="gallery-cell-label">Contractor Pads</span></div>
+    </div>
+    <div class="gallery-cell">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2025/11/South-Georgia-Parking-Pad-1.webp" alt="Parking pad project" loading="lazy" />
+      <div class="gallery-cell-overlay"><span class="gallery-cell-label">Parking Pads</span></div>
+    </div>
+  </div>
+
+  <!-- INDUSTRIES -->
+  <section class="industries" id="industries">
+    <div class="industries-header reveal">
+      <div class="section-eyebrow">Who We Partner With</div>
+      <div class="divider" style="margin: 0 auto 20px;"></div>
+      <h2>Built for businesses where concrete is always part of the job.</h2>
+      <p>If your product, service, or managed property requires a pad, slab, deck, or driveway — we're your concrete team. Already trusted by companies across these industries:</p>
+    </div>
+
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" onclick="showTab('sheds', this)">Sheds &amp; Buildings</button>
+      <button class="tab-btn" role="tab" onclick="showTab('outdoor', this)">Outdoor Living</button>
+      <button class="tab-btn" role="tab" onclick="showTab('pools', this)">Hot Tubs &amp; Pools</button>
+      <button class="tab-btn" role="tab" onclick="showTab('contractors', this)">Contractors</button>
+      <button class="tab-btn" role="tab" onclick="showTab('property', this)">Property Mgmt</button>
+      <button class="tab-btn" role="tab" onclick="showTab('facility', this)">Facility Mgmt</button>
+      <button class="tab-btn" role="tab" onclick="showTab('hoa', this)">HOA Management</button>
+    </div>
+
+    <div id="tab-sheds" class="tab-panel active">
+      <div class="tab-panel-text">
+        <h3>Shed &amp; Building Companies</h3>
+        <p>Customers are ready to buy, but they now need a concrete slab to put your product on. This stalls sales, slows down the sales cycle, and can even lose the sale. With us, your sales team can offer an all-in-one solution to your customers.</p>
+        <ul class="tab-features">
+          <li>Quote concrete at point of sale — never lose a lead to "I need to get the pad done first"</li>
+          <li>Mark up our rate and earn margin on every referral</li>
+          <li>We operate in 40+ states so your multi-location brand has one reliable vendor</li>
+          <li>Leading national brands in this space already use this model with us nationwide</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">What your customers are saying</div>
+          <div class="tab-visual-stat"><em>"Now I need</em> a concrete slab"</div>
+          <div class="tab-visual-desc">Almost every sale you make lands on a concrete slab. Now you have the ability to be a one stop shop. With us, it's that easy.</div>
+          <div class="tab-quote">Give your sales team the answer before the customer even asks the question.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-outdoor" class="tab-panel">
+      <div class="tab-panel-text">
+        <h3>Outdoor Living &amp; Landscaping</h3>
+        <p>Pergolas, pools, hot tubs, fire pits — they all need a solid concrete base. Offering that as part of your project package makes you a one-stop shop and sets you apart from competitors who don't.</p>
+        <ul class="tab-features">
+          <li>Bundle concrete into your project proposal and increase average ticket size</li>
+          <li>We handle all crew scheduling and quality assurance</li>
+          <li>Licensed and insured — your liability stays clean</li>
+          <li>Residential and commercial project capability</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">The competitive advantage</div>
+          <div class="tab-visual-stat"><em>Who</em> closes?</div>
+          <div class="tab-visual-desc">Your competitor quotes the pergola. You quote the pergola and the patio. Who do you think closes the sale?</div>
+          <div class="tab-quote">Add concrete to your proposal and you're no longer selling the same thing as everyone else.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-pools" class="tab-panel">
+      <div class="tab-panel-text">
+        <h3>Hot Tubs &amp; Pool Decks</h3>
+        <p>Every hot tub needs a reinforced pad. Every pool deserves a deck that lasts. Companies in this space are already selling the experience — we make sure the concrete underneath matches the quality of the product on top.</p>
+        <ul class="tab-features">
+          <li>Reinforced hot tub pads poured to manufacturer weight specs</li>
+          <li>Pool surround and deck work across residential and commercial projects</li>
+          <li>Coordinate pour timing with your delivery and install schedule</li>
+          <li>Mark up our rate — your customer sees one bundled price, you keep the spread</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">The opportunity</div>
+          <div class="tab-visual-stat"><em>100</em>%</div>
+          <div class="tab-visual-desc">Of hot tub and in-ground pool installations require concrete. That's not an upsell — it's a requirement. The question is whether you own that part of the job or send customers elsewhere to figure it out.</div>
+          <div class="tab-quote">Capture the concrete component and you capture more of the project. Simple as that.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-contractors" class="tab-panel">
+      <div class="tab-panel-text">
+        <h3>General Contractors &amp; Builders</h3>
+        <p>If concrete isn't your core trade but your projects require it, we become your white-glove subcontractor. Consistent quality, nationwide coverage, and a crew that shows up on time.</p>
+        <ul class="tab-features">
+          <li>Reliable sub with presence in 40+ states — no hunting for local crews</li>
+          <li>We handle all flatwork — driveways, walkways, patios, slabs, pads, pool decks, parking lots, and more</li>
+          <li>Consistent process and standards across all locations</li>
+          <li>We bill you — you bill your client at any margin you choose</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">Our nationwide footprint</div>
+          <div class="tab-visual-stat"><em>140</em>+</div>
+          <div class="tab-visual-desc">Locations and growing at a rapid rate — licensed, insured crews ready to work as your concrete subcontractor across the country. One vendor relationship, everywhere you build.</div>
+          <div class="tab-quote">One vendor relationship covering dozens of markets beats negotiating with local subs at every job site.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-property" class="tab-panel">
+      <div class="tab-panel-text">
+        <h3>Property Management</h3>
+        <p>Property managers need reliable, consistent concrete work for ongoing maintenance, parking lots, walkways, and upgrades. We operate at scale and keep properties looking great year after year.</p>
+        <ul class="tab-features">
+          <li>Consistent and competitive pricing that doesn't take a huge hit to your budget</li>
+          <li>Consistent crews who know your properties</li>
+          <li>Parking lots, walkways, curbs, and common area slabs</li>
+          <li>Available across all our metro markets</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">What we bring to property managers</div>
+          <div class="tab-visual-stat"><em>One</em> call</div>
+          <div class="tab-visual-desc">Whatever concrete your properties need, we handle it. One vendor, one point of contact, consistent quality across every location in your portfolio — no sourcing local crews at every property.</div>
+          <div class="tab-quote">Maintenance relationships available for multi-property portfolios across all our active markets.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-facility" class="tab-panel">
+      <div class="tab-panel-text">
+        <h3>Facility Management</h3>
+        <p>Facility managers oversee the physical condition of large commercial and institutional buildings — and concrete is a constant need. Loading docks, parking structures, walkways, equipment pads, and exterior slabs all require regular upkeep and periodic replacement. We handle the scale.</p>
+        <ul class="tab-features">
+          <li>Large-scale commercial concrete work across driveways, lots, and loading areas</li>
+          <li>Planned maintenance and capital improvement project support</li>
+          <li>Operate in 40+ states — one vendor for multi-site portfolios</li>
+          <li>Reliable scheduling that works around facility operations and tenant needs</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">Why facility managers choose us</div>
+          <div class="tab-visual-stat"><em>1</em> vendor</div>
+          <div class="tab-visual-desc">Multi-site facility managers spend too much time sourcing and vetting local concrete contractors at each location. One relationship with Sam The Concrete Man covers your entire portfolio, with consistent quality and pricing across every market we serve.</div>
+          <div class="tab-quote">Fewer vendor relationships. Consistent standards. Work that gets done on schedule.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-hoa" class="tab-panel">
+      <div class="tab-panel-text">
+        <h3>HOA Management</h3>
+        <p>HOAs manage the appearance and structural integrity of entire communities — driveways, sidewalks, common area patios, and parking areas are all on the list. We work with HOA management companies to keep communities looking the part.</p>
+        <ul class="tab-features">
+          <li>Common area patios, walkways, and community driveways</li>
+          <li>Driveway replacement programs for residential communities</li>
+          <li>Coordination with board timelines and community communication schedules</li>
+          <li>Volume relationships for management companies overseeing multiple communities</li>
+        </ul>
+      </div>
+      <div class="tab-panel-visual">
+        <div class="tab-visual-box">
+          <div class="tab-visual-label">The HOA advantage</div>
+          <div class="tab-visual-stat"><em>Multi</em>-site</div>
+          <div class="tab-visual-desc">Management companies overseeing multiple HOAs get a preferred vendor they can rely on across all their communities — consistent pricing, consistent quality, and a crew that shows up when they say they will.</div>
+          <div class="tab-quote">One trusted concrete partner across your entire portfolio of managed communities.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how-it-works">
+    <div class="how-header reveal">
+      <div class="section-eyebrow" style="color: rgba(255,255,255,0.5);">Simple Process</div>
+      <h2>How It Works</h2>
+      <p>From handshake to first pour, our partnership process is built to be simple and fast — no upfront investment required.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Apply</h4>
+        <p>Fill out the interest form or schedule a 20-minute intro call. We'll learn about your business and confirm coverage in your markets.</p>
+      </div>
+      <div class="step reveal" style="transition-delay: 0.1s;">
+        <div class="step-num">2</div>
+        <h4>Get Set Up</h4>
+        <p>We'll provide your team with pricing, materials, and talking points. You decide your markup — we keep our rate confidential from your customers.</p>
+      </div>
+      <div class="step reveal" style="transition-delay: 0.2s;">
+        <div class="step-num">3</div>
+        <h4>Start Referring</h4>
+        <p>When a customer needs concrete, your team submits a lead. We handle scheduling, the pour, and all customer communication on the concrete side.</p>
+      </div>
+      <div class="step reveal" style="transition-delay: 0.3s;">
+        <div class="step-num">4</div>
+        <h4>Earn Margin</h4>
+        <p>You bill your customer. We bill you. The difference is yours. No referral fees, no contracts — just a clean business arrangement built on results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKUP CALLOUT -->
+  <section class="markup-section">
+    <div class="markup-photo">
+      <img src="https://samtheconcreteman.com/wp-content/uploads/2026/01/Residential_Driveways_Secondary.webp" alt="Concrete driveway project" loading="lazy" />
+    </div>
+    <div class="markup-content reveal">
+      <div class="section-eyebrow">Partner Pricing Model</div>
+      <div class="divider" style="background: rgba(255,255,255,0.4);"></div>
+      <h2>You set the price. You keep the margin.</h2>
+      <p>We give you our rate. You quote your customer anything above that. The spread is yours — we never see it, and your customer never knows it.</p>
+      <p>No referral fee structure to manage. No rev-share calculation. Simple and clean — already working for our current partners.</p>
+      <div class="markup-example">
+        <div class="markup-example-label">Example — 12×12 Shed Pad</div>
+        <div class="markup-rows">
+          <div class="markup-row">
+            <span>Sam The Concrete Man rate to you</span>
+            <span>$X,XXX</span>
+          </div>
+          <div class="markup-row">
+            <span>Your quote to customer</span>
+            <span>$X,XXX + margin</span>
+          </div>
+          <div class="markup-row highlight">
+            <span>Your profit, zero concrete work</span>
+            <span>Yours to keep</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATIONAL MAP -->
+  <section class="national reveal">
+    <div class="section-eyebrow">Coverage</div>
+    <div class="divider" style="margin: 0 auto 20px;"></div>
+    <h2>40+ States and Growing Rapidly</h2>
+    <p>We have licensed, insured crews across the country and we're expanding fast. If your customers are there, there's a good chance we are too.</p>
+    <div class="coverage-block">
+      <div class="coverage-stat">
+        <div class="coverage-num">40<span>+</span></div>
+        <div class="coverage-label">States</div>
+      </div>
+      <div class="coverage-divider"></div>
+      <div class="coverage-stat">
+        <div class="coverage-num">5<span>+</span></div>
+        <div class="coverage-label">New Locations Added Per Month in 2026</div>
+      </div>
+      <div class="coverage-divider"></div>
+      <div class="coverage-message">
+        <p>If we aren't in your state yet, we will be soon. Schedule a call or reach out to find out if we service the same areas you operate in.</p>
+        <a href="#contact" class="btn-primary" style="margin-top: 20px; display: inline-block;">Check Your Markets</a>
+      </div>
+    </div>
+    <div class="national-stats">
+      <div class="nat-stat">
+        <div class="nat-stat-num">37<span>+</span></div>
+        <div class="nat-stat-label">Years Operating</div>
+      </div>
+      <div class="nat-stat">
+        <div class="nat-stat-num"><span>$</span>0</div>
+        <div class="nat-stat-label">Partner Setup Cost</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section class="cta-section" id="contact">
+    <div class="cta-inner">
+      <div class="cta-left reveal">
+        <div class="section-eyebrow" style="color: rgba(255,255,255,0.5);">Get Started</div>
+        <div class="divider"></div>
+        <h2>Ready to stop losing sales to concrete?</h2>
+        <h2>Ready to finally have a reliable contractor that can support your entire portfolio?</h2>
+        <p>Schedule a 15-minute call and we'll walk you through coverage in your markets, how the pricing model works, and what getting your team set up looks like.</p>
+        <a href="https://calendly.com/gsealey-samtheconcreteman/30min" class="calendly-btn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule a 15-Minute Call
+        </a>
+        <div class="cta-contact-block" style="margin-top: 36px;">
+          <div class="cta-contact-item">
+            <div class="cta-contact-icon">✉</div>
+            <a href="mailto:gsealey@samtheconcreteman.com">gsealey@samtheconcreteman.com</a>
+          </div>
+          <div class="cta-contact-item">
+            <div class="cta-contact-icon">📞</div>
+            <a href="tel:8886690811">(888) 669-0811</a>
+          </div>
+          <div class="cta-contact-item">
+            <div class="cta-contact-icon">🌐</div>
+            <a href="https://samtheconcreteman.com" target="_blank" rel="noopener">samtheconcreteman.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay: 0.15s;">
+        <div class="interest-form">
+          <div class="form-title">Submit Partner Interest</div>
+          <form id="partnerForm" action="https://formspree.io/f/xjgzlzel" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="first_name" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="last_name" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="company">Company Name</label>
+                <input type="text" id="company" name="company" placeholder="Acme Sheds Inc." required />
+              </div>
+              <div class="form-group">
+                <label for="industry">Industry</label>
+                <select id="industry" name="industry" required>
+                  <option value="" disabled selected>Select one</option>
+                  <option value="sheds">Sheds &amp; Buildings</option>
+                  <option value="outdoor">Outdoor Living / Landscaping</option>
+                  <option value="pools">Hot Tubs &amp; Pool Decks</option>
+                  <option value="contractors">General Contractors</option>
+                  <option value="property">Property Management</option>
+                  <option value="facility">Facility Management</option>
+                  <option value="hoa">HOA Management</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Anything else we should know?</label>
+              <textarea id="message" name="message" placeholder="Markets you operate in, volume expectations, questions..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Submit Interest →</button>
+            <div class="form-note">We typically respond within 1 business day.</div>
+          </form>
+          <div class="success-msg" id="successMsg">
+            <h3>We got it — thank you!</h3>
+            <p>Gage will be in touch within 1 business day. In the meantime, feel free to schedule a call directly above.</p>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 32px;">
+          <img src="https://samtheconcreteman.com/wp-content/uploads/2026/02/samco_logo_vector.svg"
+               alt="Sam The Concrete Man"
+               style="height: 180px; width: auto; background: #ffffff; padding: 20px 48px; border-radius: 4px;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <a href="https://samtheconcreteman.com" target="_blank" rel="noopener">
+        <img src="https://samtheconcreteman.com/wp-content/uploads/2025/11/Sam-The-Concrete-Man-Logo-white-version.webp" alt="Sam The Concrete Man" />
+      </a>
+    </div>
+    <div class="footer-links">
+      <a href="https://samtheconcreteman.com" target="_blank" rel="noopener">Main Website</a>
+      <a href="https://samtheconcreteman.com/services" target="_blank" rel="noopener">Services</a>
+      <a href="mailto:gsealey@samtheconcreteman.com">Contact</a>
+      <a href="#contact">Apply to Partner</a>
+    </div>
+    <div class="footer-tagline">Not your average concrete company!</div>
+  </footer>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const form = document.getElementById('partnerForm');
+    if (form) {
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = form.querySelector('.form-submit');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            form.style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+          } else {
+            btn.textContent = 'Error — Try Again';
+            btn.disabled = false;
+          }
+        } catch {
+          btn.textContent = 'Error — Try Again';
+          btn.disabled = false;
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
